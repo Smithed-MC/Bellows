@@ -5,8 +5,10 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.SharedConstants;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.Component;
 import net.smithed.bellows.Bellows;
 
@@ -18,16 +20,16 @@ public class BellowsCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
             Commands.literal("bellows")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("version").executes(BellowsCommand::version))
             .then(Commands.literal("nbt-optimizations").executes(BellowsCommand::getBellowsNbtMode)
-                .then(Commands.argument("enabled", BoolArgumentType.bool()).executes(BellowsCommand::setBellowsNbtMode)))
+                .then(Commands.argument("enabled", BooleanArgument.bool()).executes(BellowsCommand::setBellowsNbtMode)))
             .then(Commands.literal("selector-optimizations").executes(BellowsCommand::getBellowsSelectorMode)
-                .then(Commands.argument("enabled", BoolArgumentType.bool()).executes(BellowsCommand::setBellowsSelectorMode)))
+                .then(Commands.argument("enabled", BooleanArgument.bool()).executes(BellowsCommand::setBellowsSelectorMode)))
             .then(Commands.literal("debug-mode").executes(BellowsCommand::getBellowsDebugMode)
-                .then(Commands.argument("enabled", BoolArgumentType.bool()).executes(BellowsCommand::setBellowsDebugMode)))
+                .then(Commands.argument("enabled", BooleanArgument.bool()).executes(BellowsCommand::setBellowsDebugMode)))
             .then(Commands.literal("fix-block-access-forceload").executes(BellowsCommand::getBellowsBlockForceloadFix)
-                .then(Commands.argument("enabled", BoolArgumentType.bool()).executes(BellowsCommand::setBellowsBlockForceloadFix)))
+                .then(Commands.argument("enabled", BooleanArgument.bool()).executes(BellowsCommand::setBellowsBlockForceloadFix)))
             .then(Commands.literal("debug").redirect(dispatcher.getRoot(), BellowsCommand::debug))
         );
     }
@@ -37,8 +39,8 @@ public class BellowsCommand {
      * @return int - version id
      */
     public static int version(CommandContext<CommandSourceStack> context) {
-        context.getSource().sendSuccess(() -> Component.literal("version = 1.1.3"), true);
-        return 10103;
+        context.getSource().sendSuccess(() -> Component.literal("version = 1.2.0"), true);
+        return 10200;
     }
 
     /**
@@ -47,8 +49,8 @@ public class BellowsCommand {
     public static CommandSourceStack debug(CommandContext<CommandSourceStack> context) {
         boolean isDebugMode = Bellows.CONFIG.debugLogger instanceof ActiveBellowsDebugLogger;
         Bellows.CONFIG.debugContext = context.getSource();
-        boolean ideMode = SharedConstants.IS_RUNNING_IN_IDE;
-        SharedConstants.IS_RUNNING_IN_IDE = true;
+        boolean ideMode = SharedConstants.DEBUG_VERBOSE_COMMAND_ERRORS;
+        //SharedConstants.DEBUG_VERBOSE_COMMAND_ERRORS = true;
         Bellows.CONFIG.debugLogger = new ActiveBellowsDebugLogger();
 
         return context.getSource().withCallback((_, _) -> {
@@ -57,7 +59,7 @@ public class BellowsCommand {
                 Bellows.CONFIG.debugLogger = new EmptyBellowsDebugLogger();
             }
             if(!ideMode) {
-                SharedConstants.IS_RUNNING_IN_IDE = false;
+                //SharedConstants.DEBUG_VERBOSE_COMMAND_ERRORS = false;
             }
         });
     }

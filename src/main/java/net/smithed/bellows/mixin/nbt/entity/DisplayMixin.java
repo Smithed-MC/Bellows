@@ -4,7 +4,6 @@ import com.mojang.math.Transformation;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.util.Brightness;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -138,7 +137,7 @@ public abstract class DisplayMixin extends EntityMixin implements DisplayEntityE
             case "start_interpolation" -> {}
             case "teleport_duration" -> {
                 int teleportDuration = input.getIntOr("teleport_duration", 0);
-                entity.setPosRotInterpolationDuration(Mth.clamp(teleportDuration, 0, 59));
+                entity.setPosRotInterpolationDuration(Math.clamp(teleportDuration, 0, 59));
             }
             case "billboard" -> entity.setBillboardConstraints(input.read("billboard", Display.BillboardConstraints.CODEC).orElse(Display.BillboardConstraints.FIXED));
             case "view_range" -> entity.setViewRange(input.getFloatOr("view_range", 1.0F));

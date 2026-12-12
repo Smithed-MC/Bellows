@@ -10,7 +10,6 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.component.CustomData;
@@ -244,7 +243,7 @@ public abstract class EntityMixin implements EntityExtender, FilteredNbtAccessEx
             switch (topLevelNbt) {
                 case "Pos" -> {
                     Vec3 pos = input.read("Pos", Vec3.CODEC).orElse(Vec3.ZERO);
-                    entity.setPosRaw(Mth.clamp(pos.x, -3.0000512E7F, 3.0000512E7F), Mth.clamp(pos.y, -2.0E7F, 2.0E7F), Mth.clamp(pos.z, -3.0000512E7F, 3.0000512E7F));
+                    entity.setPosRaw(Math.clamp(pos.x, -3.0000512E7F, 3.0000512E7F), Math.clamp(pos.y, -2.0E7F, 2.0E7F), Math.clamp(pos.z, -3.0000512E7F, 3.0000512E7F));
                     entity.setOldPosAndRot();
                     this.reapplyPosition();
                 }

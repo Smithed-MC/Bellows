@@ -10,3 +10,4 @@ accessible field net/minecraft/server/commands/FunctionCommand ERROR_NO_FUNCTION
 accessible field net/minecraft/server/commands/FunctionCommand FULL_CONTEXT_CALLBACKS Lnet/minecraft/server/commands/FunctionCommand$Callbacks;
 accessible field net/minecraft/world/entity/Avatar DATA_PLAYER_MODE_CUSTOMISATION Lnet/minecraft/network/syncher/EntityDataAccessor;
 accessible field net/minecraft/world/entity/Mob persistenceRequired Z
+accessible field net/minecraft/SharedConstants DEBUG_VERBOSE_COMMAND_ERRORS Z
