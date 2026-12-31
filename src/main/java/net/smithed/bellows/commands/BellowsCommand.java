@@ -39,8 +39,8 @@ public class BellowsCommand {
      * @return int - version id
      */
     public static int version(CommandContext<CommandSourceStack> context) {
-        context.getSource().sendSuccess(() -> Component.literal("version = 1.2.0"), true);
-        return 10200;
+        context.getSource().sendSuccess(() -> Component.literal("version = 1.2.1"), true);
+        return 10201;
     }
 
     /**

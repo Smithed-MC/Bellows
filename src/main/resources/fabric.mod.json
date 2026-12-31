@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "bellows",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "name": "Bellows",
   "description": "Targeted optimizations for Minecraft Commands/datapacks.",
   "authors": [
@@ -26,7 +26,7 @@
   "depends": {
     "fabricloader": ">=0.20.0",
     "fabric-api": ">=0.169.0+26.4",
-    "minecraft": "26.4",
+    "minecraft": ["26.4", "26.4.1"],
     "java": ">=25"
   },
   "suggests": {
